@@ -1,0 +1,100 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: Poppins, system-ui, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+
+.slider {
+    --u: 1px;
+    --n: clamp(0.5px, min(100vw / 1440, 100vh / 900), 1.3px);
+    position: relative;
+    height: 100vh;
+    min-height: 520px;
+    overflow: hidden;
+    background: #5CCFC6;
+    touch-action: pan-y;
+    user-select: none;
+}
+.stage { position: absolute; inset: 0; overflow: hidden; }
+.slide { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.slide.on { visibility: visible; }
+
+.frame {
+    position: absolute;
+    width: calc(1440 * var(--u));
+    height: calc(900 * var(--u));
+    left: calc(50% - 720 * var(--u));
+    top: calc(50% - 450 * var(--u) + var(--fy, 0px));
+}
+.layer { position: absolute; inset: 0; }
+
+.word {
+    position: absolute; left: 0; width: 100%;
+    text-align: center; white-space: nowrap; line-height: 1;
+    font-weight: 700; color: #fff;
+}
+.shadow {
+    position: absolute;
+    left: calc(555 * var(--u)); top: calc(737 * var(--u));
+    width: calc(330 * var(--u)); height: calc(30 * var(--u));
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(20, 70, 80, .28), transparent);
+    filter: blur(calc(4 * var(--u)));
+}
+.hero img {
+    position: absolute;
+    left: calc(520 * var(--u)); top: calc(150 * var(--u));
+    width: calc(400 * var(--u)); height: auto;
+    pointer-events: none;
+}
+
+/* bolhas decorativas */
+.prop { position: absolute; }
+.prop i {
+    display: block; width: 100%; height: 100%; border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, rgba(255,255,255,.95), rgba(255,255,255,.35) 38%, rgba(255,255,255,.14) 70%);
+    border: 1px solid rgba(255,255,255,.55);
+    animation: bob var(--d, 4s) ease-in-out var(--dl, 0s) infinite alternate;
+}
+.corner .prop { filter: blur(calc(9 * var(--u))); }
+@keyframes bob {
+    from { transform: translateY(calc(-7 * var(--u))) rotate(-3deg); }
+    to   { transform: translateY(calc(7 * var(--u))) rotate(3deg); }
+}
+
+/* UI */
+.ui { position: absolute; inset: 0; z-index: 10; pointer-events: none; text-shadow: 0 1px 6px rgba(20, 70, 80, .22); }
+.ui a, .ui button { pointer-events: auto; background: none; border: 0; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+.ui a:focus-visible, .ui button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+.hdr { position: absolute; left: calc(50 * var(--n)); right: calc(50 * var(--n)); top: calc(26 * var(--n)); height: calc(50 * var(--n)); display: flex; align-items: center; }
+.logo { font-weight: 700; font-size: calc(32 * var(--n)); letter-spacing: .08em; line-height: 1; }
+.tabs { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: calc(88 * var(--n)); }
+.tabs button { font-weight: 500; font-size: calc(21 * var(--n)); padding: calc(6 * var(--n)) 0; }
+.ul { position: absolute; left: 0; top: 100%; margin-top: calc(2 * var(--n)); height: 2px; width: 0; background: #fff; border-radius: 2px; transition: transform .6s cubic-bezier(.65,0,.35,1), width .6s cubic-bezier(.65,0,.35,1); }
+.account { margin-left: auto; font-weight: 500; font-size: calc(21 * var(--n)); }
+
+.shop { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(36 * var(--n)); font-weight: 600; font-size: calc(21 * var(--n)); letter-spacing: .2em; padding: calc(10 * var(--n)) calc(16 * var(--n)); white-space: nowrap; }
+.arrow { position: absolute; bottom: calc(30 * var(--n)); width: calc(52 * var(--n)); height: calc(52 * var(--n)); display: grid; place-items: center; }
+.arrow svg { width: calc(28 * var(--n)); height: calc(28 * var(--n)); }
+.arrow.prev { left: calc(36 * var(--n)); }
+.arrow.next { right: calc(36 * var(--n)); }
+
+.produto { min-height: 60vh; padding: 80px 8%; background: #fff; color: #168b9b; }
+.produto h2 { font-size: 36px; margin-bottom: 16px; }
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+    .slider { --n: 1px; }
+    .hdr { left: 20px; right: 20px; top: 16px; height: 40px; }
+    .logo { font-size: 24px; }
+    .account { font-size: 15px; }
+    .tabs { top: 52px; gap: 22px; }
+    .tabs button { font-size: 15px; }
+    .shop { font-size: 15px; bottom: 22px; }
+    .arrow { width: 48px; height: 48px; bottom: 12px; }
+    .arrow svg { width: 24px; height: 24px; }
+    .arrow.prev { left: 8px; }
+    .arrow.next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .prop i { animation: none; }
+    .ul { transition: none; }
+}
